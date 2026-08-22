@@ -1,0 +1,101 @@
+body{
+    font-family:Arial,sans-serif;
+    background:#f8f5f0;
+}
+
+/* Navbar */
+.navbar{
+    background:linear-gradient(90deg,#6C63FF,#4DA8DA)!important;
+}
+
+/* Hero */
+.hero{
+    background:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+    url("https://images.unsplash.com/photo-1512820790803-83ca734da794?w=1600");
+    background-size:cover;
+    background-position:center;
+    color:white;
+    text-align:center;
+    padding:120px 20px;
+}
+.hero h1{
+    font-size:55px;
+    font-weight:bold;
+}
+.hero p{
+    font-size:20px;
+    margin:20px 0;
+}
+.form-control{
+    border-radius:30px;
+}
+.btn{
+    border-radius:30px;
+}
+
+/* Headings */
+h2{
+    color:#6C63FF;
+    font-weight:bold;
+}
+
+/* Category Buttons */
+.btn-outline-primary{
+    border-radius:30px;
+    margin:5px;
+    border-color:#ff6404;
+    color:#f94bc7;
+}
+.btn-outline-primary:hover{
+    background:#ff5b5b;
+    color:white;
+    border-color:#f95858;
+}
+
+/* Cards */
+.card{
+    border:none;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 8px 18px rgba(247, 7, 7, 0.12);
+    transition:.3s;
+}
+.card:hover{
+    transform:translateY(-8px);
+}
+.card img{
+    height:300px;
+    object-fit:cover;
+}
+
+/* Different Colors */
+.col-md-4:nth-child(1) .card{
+    background:#FFF7E6;
+}
+.col-md-4:nth-child(2) .card{
+    background:#EAF8F5;
+}
+.col-md-4:nth-child(3) .card{
+    background:#F3EEFF;
+}
+
+/* Quote */
+blockquote{
+    background:white;
+    border-left:6px solid #FF914D;
+    padding:25px;
+    border-radius:10px;
+    max-width:700px;
+    margin:auto;
+    font-style:italic;
+}
+
+/* Footer */
+footer{
+    background:#43a1ff;
+    color:white;
+}
+html{
+    scroll-behavior:smooth;
+}

@@ -1,6 +1,7 @@
 
 <?php
 include("includes/db.php");
+include("includes/auth.php");
 if (!isset($_GET['id'])) {
     header("Location: index.php");
     exit();
@@ -13,6 +14,13 @@ if (mysqli_num_rows($result) == 0) {
     exit();
 }
 $book = mysqli_fetch_assoc($result);
+$isFavourite = false;
+if (isLoggedIn()) {
+    $favouriteQuery = mysqli_prepare($conn, "SELECT id FROM favourites WHERE user_id = ? AND book_id = ?");
+    mysqli_stmt_bind_param($favouriteQuery, "ii", $_SESSION['user_id'], $book['id']);
+    mysqli_stmt_execute($favouriteQuery);
+    $isFavourite = mysqli_num_rows(mysqli_stmt_get_result($favouriteQuery)) > 0;
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -69,6 +77,19 @@ class="btn btn-success me-2">
 <i class="bi bi-cart-fill"></i>
 Buy Book
 </a>
+<?php if (isLoggedIn()): ?>
+<form action="toggle_favourite.php" method="post" class="d-inline">
+<input type="hidden" name="csrf_token" value="<?php echo csrfToken(); ?>">
+<input type="hidden" name="book_id" value="<?php echo (int)$book['id']; ?>">
+<input type="hidden" name="return_to" value="book.php?id=<?php echo (int)$book['id']; ?>">
+<button type="submit" class="btn <?php echo $isFavourite ? 'btn-danger' : 'btn-outline-danger'; ?> me-2">
+<i class="bi <?php echo $isFavourite ? 'bi-heart-fill' : 'bi-heart'; ?>"></i>
+<?php echo $isFavourite ? 'Remove favourite' : 'Add to favourites'; ?>
+</button>
+</form>
+<?php else: ?>
+<a href="login.php" class="btn btn-outline-danger me-2"><i class="bi bi-heart"></i> Log in to favourite</a>
+<?php endif; ?>
 <a href="index.php" class="btn btn-secondary">
 <i class="bi bi-arrow-left"></i>
 Back

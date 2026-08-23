@@ -32,7 +32,7 @@ while($row=mysqli_fetch_assoc($result)){
 ?>
 <div class="col-md-4 mb-4">
 <div class="card h-100 shadow">
-<img src="<?php echo $row['image']; ?>" class="card-img-top" style="height:300px;object-fit:cover;">
+<img src="<?php echo htmlspecialchars($row['image']); ?>" class="card-img-top" alt="<?php echo htmlspecialchars($row['title']); ?> cover" style="height:300px;object-fit:cover;" onerror="this.onerror=null;this.src='assets/book-cover-placeholder.svg';">
 <div class="card-body">
 <h5><?php echo $row['title']; ?></h5>
 <p><strong>Author:</strong> <?php echo $row['author']; ?></p>

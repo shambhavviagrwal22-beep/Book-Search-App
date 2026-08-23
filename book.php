@@ -38,9 +38,11 @@ if (isLoggedIn()) {
 <div class="row">
 <!-- Book Image -->
 <div class="col-md-4 text-center">
-<img src="<?php echo $book['image']; ?>"
+<img src="<?php echo htmlspecialchars($book['image']); ?>"
 class="img-fluid rounded shadow"
-style="max-height:500px;">
+alt="<?php echo htmlspecialchars($book['title']); ?> cover"
+style="max-height:500px;"
+onerror="this.onerror=null;this.src='assets/book-cover-placeholder.svg';">
 </div>
 <!-- Book Details -->
 <div class="col-md-8">
